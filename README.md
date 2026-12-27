@@ -59,7 +59,7 @@ Because `/admin` writes live JSON edits and uploaded photos on the server, deplo
 
 ```bash
 docker build -t feel-the-game .
-docker run -d -p 4321:4321 \
+docker run -d -p 8080:8080 \
   -v ftg_data:/data \
   -e ADMIN_USERNAME=admin \
   -e ADMIN_PASSWORD_HASH="scrypt$..." \

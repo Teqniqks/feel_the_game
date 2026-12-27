@@ -1,12 +1,14 @@
-# fly.toml app configuration file generated for feel-the-game on 2026-12-27T19:24:14Z
-#
-# See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
-
 app = 'feel-the-game'
 primary_region = 'iad'
 
 [build]
+
+[env]
+  HOST = '0.0.0.0'
+  PORT = '8080'
+  FTG_DATA_DIR = '/data'
+  FTG_SECURE_COOKIES = 'true'
+
 [http_service]
   internal_port = 8080
   force_https = true
@@ -19,3 +21,10 @@ primary_region = 'iad'
   memory = '2gb'
   cpu_kind = 'shared'
   cpus = 1
+
+# Uncomment after creating a Fly volume so /admin edits & uploaded photos persist across deploys:
+#   fly volumes create ftg_data --size 1 -a feel-the-game
+#   fly scale count 1 --yes -a feel-the-game
+# [mounts]
+#   source = 'ftg_data'
+#   destination = '/data'
