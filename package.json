@@ -1,0 +1,32 @@
+{
+  "name": "feel-the-game",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Feel the Game — Sports apparel e-commerce storefront with WhatsApp ordering and authenticated /admin panel",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "bun run catalog:validate && astro build",
+    "start": "bun ./dist/server/entry.mjs",
+    "preview": "bun ./dist/server/entry.mjs",
+    "admin:setup": "bun run scripts/admin-setup.ts",
+    "catalog:validate": "bun run scripts/validate-catalog.ts",
+    "catalog:clean-orphans": "bun run scripts/validate-catalog.ts --clean-orphans",
+    "photo:optimize": "bun run scripts/photo-optimize.ts",
+    "test": "bun test",
+    "check": "bunx tsc --noEmit && bun run catalog:validate"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.0",
+    "@fontsource/anton": "^5.2.5",
+    "@fontsource/barlow": "^5.2.5",
+    "astro": "^5.7.0",
+    "sharp": "^0.34.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/bun": "^1.2.10",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,574 @@
+---
+import '@fontsource/anton/400.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow/700.css';
+import '../styles/admin.css';
+import { getSessionFromRequest, loadAuthConfig } from '../lib/auth';
+
+export const prerender = false;
+
+// Strip any accidental credential query parameters from the browser URL immediately
+if (
+  Astro.url.searchParams.has('username') ||
+  Astro.url.searchParams.has('password') ||
+  Astro.url.searchParams.has('totp')
+) {
+  return Astro.redirect('/admin', 303);
+}
+
+const errorCode = Astro.url.searchParams.get('error');
+const errorMessages: Record<string, string> = {
+  invalid: 'Invalid username, password, or authenticator code.',
+  locked: 'Too many failed sign-in attempts. Please wait 15 minutes and try again.',
+  unconfigured: 'Admin authentication is not configured yet. Run "bun run admin:setup" and restart.',
+};
+const initialLoginError = errorCode ? errorMessages[errorCode] ?? '' : '';
+
+const authConfig = loadAuthConfig();
+const session = authConfig.isConfigured ? getSessionFromRequest(Astro.request) : null;
+const nonce = Astro.locals.cspNonce;
+
+const JSON_TEMPLATE = `{
+  "id": "velocity-match-jersey",
+  "name": "Velocity Match Jersey",
+  "category": "sport-shirt",
+  "collection": "Match Day",
+  "subtitle": "Breathable dry-fit jersey with contrast cuffs",
+  "description": "Lightweight match-grade shirt engineered for ventilation and movement.",
+  "fabric": "100% Dry-Fit Micro-Mesh Polyester, 155 GSM",
+  "fit": "Athletic Fit",
+  "price": 4200,
+  "compareAtPrice": 4800,
+  "sizes": ["S", "M", "L", "XL", "XXL"],
+  "colors": ["Pitch Green", "Obsidian Black"],
+  "badge": "New Drop",
+  "featured": false,
+  "inStock": true,
+  "images": [
+    {
+      "src": "/images/products/velocity-match-jersey/main.webp",
+      "alt": "Velocity Match Jersey front view",
+      "width": 864,
+      "height": 1152
+    }
+  ]
+}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline nonce={nonce}>
+      try {
+        var s = localStorage.getItem('ftg-color-scheme');
+        if (s === 'light' || s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (e) {}
+    </script>
+    <title>Admin — Feel the Game</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    {!authConfig.isConfigured && (
+      <main class="auth-wrap">
+        <section class="auth-card" aria-labelledby="setup-title">
+          <p class="auth-eyebrow">Locked · First-Time Setup</p>
+          <h1 id="setup-title">Admin Setup Required</h1>
+          <p class="auth-lead">
+            For security, <code>/admin</code> stays disabled until you create an admin password hash and session secret in <code>.env</code> (no default password exists).
+          </p>
+          <ol class="setup-steps">
+            <li>Run <code>bun run admin:setup</code> in your project folder.</li>
+            <li>Choose a strong password (12+ chars) and optionally enable 2FA Authenticator (TOTP).</li>
+            <li>Restart the server and refresh this page to sign in.</li>
+          </ol>
+          <p class="auth-foot">See <code>.env.example</code> if deploying via Docker, Railway, Render, or a VPS.</p>
+        </section>
+      </main>
+    )}
+
+    {authConfig.isConfigured && !session && (
+      <main class="auth-wrap">
+        <section class="auth-card" aria-labelledby="login-title">
+          <p class="auth-eyebrow">Protected Area · Authorized Admin Only</p>
+          <h1 id="login-title">Feel the <span>Game</span> Admin</h1>
+          <p class="auth-lead">
+            Sign in with your administrator credentials.
+            {authConfig.totpEnabled ? ' Two-factor authentication (2FA) is enabled.' : ''}
+          </p>
+
+          <form id="admin-login-form" method="post" action="/api/admin/login" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input
+                type="text"
+                id="login-username"
+                name="username"
+                class="field"
+                autocomplete="username"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                enterkeyhint="next"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="pw-row">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  class="field"
+                  autocomplete="current-password"
+                  required
+                  enterkeyhint={authConfig.totpEnabled ? 'next' : 'done'}
+                />
+                <button
+                  type="button"
+                  id="toggle-pw-btn"
+                  class="btn btn-line pw-toggle"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            {authConfig.totpEnabled && (
+              <div class="form-group">
+                <label for="login-totp">6-digit Authenticator Code (2FA)</label>
+                <input
+                  type="text"
+                  id="login-totp"
+                  name="totp"
+                  class="field"
+                  inputmode="numeric"
+                  pattern="\d{6}"
+                  maxlength="6"
+                  autocomplete="one-time-code"
+                  placeholder="123456"
+                  required
+                  enterkeyhint="done"
+                />
+              </div>
+            )}
+
+            <p id="login-error" class="error-inline" role="alert" aria-live="polite" hidden={!initialLoginError}>{initialLoginError}</p>
+
+            <button type="submit" id="login-submit" class="btn btn-hot login-btn">
+              Sign In to Admin Panel
+            </button>
+          </form>
+
+          <p class="auth-foot">Protected by scrypt hashing, HMAC-signed HttpOnly cookies, CSRF checks, and login rate limiting (5 attempts / 15 min).</p>
+        </section>
+      </main>
+    )}
+
+    {authConfig.isConfigured && session && (
+      <div id="admin-shell">
+        <header class="topbar">
+          <div class="wrap topbar-in">
+            <div>
+              <h1>Feel the <span>Game</span> · Admin</h1>
+              <p class="sub">
+                Signed in as <strong>{session.usr}</strong>
+                {authConfig.totpEnabled ? ' · 2FA Active' : ''}
+                {' · '}Changes appear live on the storefront immediately.
+              </p>
+            </div>
+            <div class="topbar-actions">
+              <span class="status-pill" id="save-status">Ready</span>
+              <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-top-ghost">
+                View Store ↗
+              </a>
+              <button type="button" class="btn btn-top-ghost" id="open-guide-btn">
+                How-To Guide
+              </button>
+              <button type="button" class="btn btn-top-danger" id="logout-btn">
+                Sign Out
+              </button>
+            </div>
+          </div>
+
+          <nav class="wrap tabs" role="tablist" aria-label="Admin sections">
+            <button type="button" role="tab" class="tab" data-tab="products" aria-selected="true">Products</button>
+            <button type="button" role="tab" class="tab" data-tab="guide" aria-selected="false">How-To Guide</button>
+            <button type="button" role="tab" class="tab" data-tab="json" aria-selected="false">JSON Editor</button>
+            <button type="button" role="tab" class="tab" data-tab="photos" aria-selected="false">Photo Library</button>
+            <button type="button" role="tab" class="tab" data-tab="settings" aria-selected="false">Store Settings</button>
+          </nav>
+        </header>
+
+        <main class="wrap main">
+          <div id="alert-box" class="alert" role="status" aria-live="polite" hidden></div>
+
+          <!-- Tab: Products -->
+          <section id="panel-products" class="panel" role="tabpanel">
+            <div class="guide-strip" id="quick-guide-strip">
+              <div>
+                <strong>Quick Tip:</strong> New to managing items? Follow the 5-step tutorial to add sportswear, upload photos, update prices, and edit JSON safely.
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-pitch" id="strip-open-guide">Open Step-by-Step Guide</button>
+                <button type="button" class="btn btn-line" id="strip-dismiss" aria-label="Dismiss quick tip">Hide</button>
+              </div>
+            </div>
+
+            <div class="panel-head">
+              <div class="filter-bar">
+                <label for="admin-search" class="visually-hidden">Search products</label>
+                <input type="search" id="admin-search" class="field" placeholder="Search products by name, slug, or collection…" />
+                <label for="admin-cat-filter" class="visually-hidden">Filter category</label>
+                <select id="admin-cat-filter" class="field">
+                  <option value="all">All categories</option>
+                  <option value="sport-shirt">Sport Shirts</option>
+                  <option value="t-shirt">T-Shirts</option>
+                  <option value="shorts">Shorts</option>
+                  <option value="trousers">Trousers</option>
+                  <option value="bottoms">Bottoms</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-line" id="refresh-btn">Reload</button>
+                <button type="button" class="btn btn-hot" id="add-product-btn">+ Add Product</button>
+              </div>
+            </div>
+
+            <div class="product-grid" id="admin-product-grid"></div>
+          </section>
+
+          <!-- Tab: Step-by-Step Tutorial -->
+          <section id="panel-guide" class="panel" role="tabpanel" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Step-by-Step Admin Guide</h2>
+                <p class="muted">Follow these 5 simple steps to add products, manage photos, update prices, and keep your store running smoothly.</p>
+              </div>
+            </div>
+
+            <div class="tutorial-grid">
+              <article class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                  <h3>Add a New Sportswear Item</h3>
+                  <p>Click <strong>+ Add Product</strong> in the <strong>Products</strong> tab. Enter the product name (the URL slug/SKU generates automatically), choose one of the 5 categories (<code>Sport Shirts</code>, <code>T-Shirts</code>, <code>Shorts</code>, <code>Trousers</code>, or <code>Bottoms</code>), and fill in price (Rs), fabric, fit, sizes, and colors.</p>
+                  <ul>
+                    <li>Use clean names like <em>Apex Pitch Match Jersey</em>.</li>
+                    <li>Separate sizes and colors with commas (e.g. <code>S, M, L, XL, XXL</code>).</li>
+                  </ul>
+                  <button type="button" class="btn btn-hot" id="guide-add-btn">Start Step 1: Add Product</button>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <h3>Upload &amp; Reorder Photos</h3>
+                  <p>Inside the product editor (or in <strong>Photo Library</strong>), drag and drop JPEG, PNG, WebP, or AVIF photos up to 10 MB each. Every upload is automatically verified for security, stripped of hidden GPS/EXIF metadata, resized, and converted into fast <code>.webp</code> format.</p>
+                  <ul>
+                    <li>Upload multiple angles (front, back, fabric close-up).</li>
+                    <li>Click <strong>↑</strong> on any photo row to make it the <strong>[PRIMARY]</strong> cover photo shown on the main store grid.</li>
+                  </ul>
+                  <button type="button" class="btn btn-line" id="guide-photos-btn">Open Photo Library</button>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <h3>Manage Sale Prices, Badges &amp; Stock</h3>
+                  <p>Edit any product card to update pricing or availability instantly:</p>
+                  <ul>
+                    <li><strong>Sale pricing:</strong> set <em>Compare-at Price</em> higher than <em>Price</em> to display a crossed-out old price.</li>
+                    <li><strong>Badges:</strong> type short labels like <code>Best Seller</code>, <code>New Drop</code>, <code>Limited</code>, or <code>Sale</code>.</li>
+                    <li><strong>Hero showcase:</strong> tick <em>Featured</em> to place the item near the top and in the hero showcase.</li>
+                    <li><strong>Out of stock:</strong> uncheck <em>In stock</em> to display a <em>Sold Out</em> overlay and disable ordering without deleting the item.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <h3>Bulk Edit, Import &amp; Backup JSON</h3>
+                  <p>Use the <strong>JSON Editor</strong> tab when you want to add many products at once, paste data, or keep a backup copy. Every save is validated against the catalog schema and automatically backed up to <code>.admin-backups/</code> before overwriting <code>products.json</code>.</p>
+                  <div class="template-head">
+                    <span>Sample Product JSON Template</span>
+                    <button type="button" class="btn btn-line" id="copy-template-btn">Copy Template</button>
+                  </div>
+                  <pre class="code-box" id="json-template-pre">{JSON_TEMPLATE}</pre>
+                  <button type="button" class="btn btn-line" id="guide-json-btn">Open JSON Editor</button>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">5</div>
+                <div class="step-body">
+                  <h3>Verify Live Store &amp; Clean Up</h3>
+                  <p>Changes saved in this panel appear <strong>immediately</strong> on the live storefront — click <strong>View Store ↗</strong> in the top bar to preview your updates and test the WhatsApp order message.</p>
+                  <ul>
+                    <li>Open <strong>Photo Library</strong> and click <strong>Clean Orphan Photos</strong> occasionally to remove deleted product images.</li>
+                    <li>Use <strong>Store Settings</strong> to update your WhatsApp number, currency label, hero copy, or offer banner anytime.</li>
+                    <li>Always click <strong>Sign Out</strong> when finished on a shared computer.</li>
+                  </ul>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-line" id="guide-settings-btn">Open Store Settings</button>
+                    <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-pitch">View Live Store ↗</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Tab: JSON Editor -->
+          <section id="panel-json" class="panel" role="tabpanel" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Raw <code>products.json</code> Editor</h2>
+                <p class="muted">Paste or edit your product catalog JSON directly, import a backup file, or export the current catalog. Upload photos first so referenced image paths exist on disk.</p>
+              </div>
+              <div class="btn-row">
+                <label class="btn btn-line file-label">
+                  Import .json
+                  <input type="file" id="json-import-input" accept="application/json,.json" hidden />
+                </label>
+                <button type="button" class="btn btn-line" id="json-export-btn">Export .json</button>
+                <button type="button" class="btn btn-line" id="json-format-btn">Format</button>
+                <button type="button" class="btn btn-hot" id="json-save-btn">Validate &amp; Save JSON</button>
+              </div>
+            </div>
+            <textarea id="json-textarea" class="json-editor" spellcheck="false" aria-label="products.json editor"></textarea>
+            <pre id="json-error-box" class="error-pre" hidden></pre>
+          </section>
+
+          <!-- Tab: Photo Library -->
+          <section id="panel-photos" class="panel" role="tabpanel" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Photo Library</h2>
+                <p class="muted">All uploaded images are magic-byte verified (JPEG/PNG/WebP/AVIF), EXIF-stripped, resized, and saved as optimized <code>.webp</code>.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-danger" id="clean-orphans-btn">Clean Orphan Photos (<span id="orphan-count">0</span>)</button>
+              </div>
+            </div>
+
+            <div class="upload-card">
+              <div class="upload-row">
+                <div class="form-group">
+                  <label for="lib-slug">Product slug folder</label>
+                  <input type="text" id="lib-slug" class="field" list="slug-options" placeholder="e.g. apex-pitch-match-jersey" />
+                  <datalist id="slug-options"></datalist>
+                </div>
+                <div class="form-group">
+                  <label for="lib-name">Optional file base name</label>
+                  <input type="text" id="lib-name" class="field" placeholder="e.g. back, detail, side" />
+                </div>
+              </div>
+              <div class="dropzone" id="lib-dropzone" tabindex="0">
+                <p><strong>Drag &amp; drop photos here</strong> or click to browse (max 10 MB each · JPEG, PNG, WebP, AVIF)</p>
+                <input type="file" id="lib-file-input" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden />
+              </div>
+            </div>
+
+            <div class="photo-grid" id="photo-library-grid"></div>
+          </section>
+
+          <!-- Tab: Store Settings -->
+          <section id="panel-settings" class="panel" role="tabpanel" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Store Settings (<code>site.json</code>)</h2>
+                <p class="muted">Configure WhatsApp ordering number, currency, hero text, and offer banner.</p>
+              </div>
+              <button type="button" class="btn btn-hot" id="save-site-btn">Save Store Settings</button>
+            </div>
+
+            <form id="site-form" class="settings-form">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="site-wa-number">WhatsApp Number (digits only, with country code)</label>
+                  <input type="text" id="site-wa-number" class="field" required />
+                </div>
+                <div class="form-group">
+                  <label for="site-wa-display">WhatsApp Display Label</label>
+                  <input type="text" id="site-wa-display" class="field" required />
+                </div>
+                <div class="form-group">
+                  <label for="site-currency">Currency Symbol</label>
+                  <input type="text" id="site-currency" class="field" required />
+                </div>
+                <div class="form-group">
+                  <label for="site-tagline">Store Tagline</label>
+                  <input type="text" id="site-tagline" class="field" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="site-hero-eyebrow">Hero Eyebrow</label>
+                  <input type="text" id="site-hero-eyebrow" class="field" required />
+                </div>
+                <div class="form-group">
+                  <label for="site-hero-lead">Hero Lead Text</label>
+                  <textarea id="site-hero-lead" class="field" rows="2" required></textarea>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="site-offer-enabled" />
+                  Show Offer / Bundle Box on storefront
+                </label>
+                <div class="two-col">
+                  <div class="form-group">
+                    <label for="site-offer-tag">Offer Tag</label>
+                    <input type="text" id="site-offer-tag" class="field" />
+                  </div>
+                  <div class="form-group">
+                    <label for="site-offer-title">Offer Title</label>
+                    <input type="text" id="site-offer-title" class="field" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="site-offer-items">Offer Bullet Points (one per line)</label>
+                  <textarea id="site-offer-items" class="field" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="site-offer-wa">WhatsApp Package Note</label>
+                  <input type="text" id="site-offer-wa" class="field" />
+                </div>
+              </div>
+            </form>
+          </section>
+        </main>
+
+        <dialog id="product-dialog" class="modal" closedby="any" aria-labelledby="pd-heading">
+          <div class="modal-inner">
+            <div class="modal-head">
+              <h2 id="pd-heading">Edit Product</h2>
+              <button type="button" class="btn btn-line" id="pd-close">Close</button>
+            </div>
+
+            <form id="product-form" class="product-form">
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="pd-name">Product Name *</label>
+                  <input type="text" id="pd-name" class="field" required maxlength="100" />
+                </div>
+                <div class="form-group">
+                  <label for="pd-id">Slug / SKU * (lowercase-hyphens)</label>
+                  <input type="text" id="pd-id" class="field" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="64" />
+                </div>
+                <div class="form-group">
+                  <label for="pd-category">Category *</label>
+                  <select id="pd-category" class="field" required>
+                    <option value="sport-shirt">Sport Shirts</option>
+                    <option value="t-shirt">T-Shirts</option>
+                    <option value="shorts">Shorts</option>
+                    <option value="trousers">Trousers</option>
+                    <option value="bottoms">Bottoms</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pd-collection">Collection *</label>
+                  <input type="text" id="pd-collection" class="field" required maxlength="60" placeholder="Match Day, Pro Training…" />
+                </div>
+                <div class="form-group">
+                  <label for="pd-price">Price (Rs) *</label>
+                  <input type="number" id="pd-price" class="field" required min="1" step="1" />
+                </div>
+                <div class="form-group">
+                  <label for="pd-compare">Compare-at Price (optional)</label>
+                  <input type="number" id="pd-compare" class="field" min="1" step="1" />
+                </div>
+                <div class="form-group">
+                  <label for="pd-fit">Fit *</label>
+                  <select id="pd-fit" class="field" required>
+                    <option value="Athletic Fit">Athletic Fit</option>
+                    <option value="Regular Fit">Regular Fit</option>
+                    <option value="Relaxed Fit">Relaxed Fit</option>
+                    <option value="Compression Fit">Compression Fit</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pd-badge">Badge (optional)</label>
+                  <input type="text" id="pd-badge" class="field" maxlength="24" placeholder="New Drop, Best Seller, Sale" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pd-subtitle">Short Subtitle *</label>
+                <input type="text" id="pd-subtitle" class="field" required maxlength="120" />
+              </div>
+
+              <div class="form-group">
+                <label for="pd-fabric">Fabric Specification *</label>
+                <input type="text" id="pd-fabric" class="field" required maxlength="140" />
+              </div>
+
+              <div class="form-group">
+                <label for="pd-description">Description *</label>
+                <textarea id="pd-description" class="field" rows="3" required maxlength="600"></textarea>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="pd-sizes">Sizes (comma separated) *</label>
+                  <input type="text" id="pd-sizes" class="field" required placeholder="S, M, L, XL, XXL" />
+                </div>
+                <div class="form-group">
+                  <label for="pd-colors">Colors (comma separated) *</label>
+                  <input type="text" id="pd-colors" class="field" required placeholder="Pitch Green, Black" />
+                </div>
+              </div>
+
+              <div class="checks-row">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="pd-featured" /> Featured in hero / top sort
+                </label>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="pd-instock" checked /> In stock
+                </label>
+              </div>
+
+              <fieldset class="photos-fieldset">
+                <legend>Product Photos (at least 1 required)</legend>
+                <div class="dropzone small" id="pd-dropzone" tabindex="0">
+                  <p>Drop photos here or click to upload directly to this product's folder (auto-converted to EXIF-stripped <code>.webp</code>)</p>
+                  <input type="file" id="pd-file-input" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden />
+                </div>
+                <div id="pd-images-list" class="pd-images-list"></div>
+              </fieldset>
+
+              <p id="pd-error" class="error-inline" hidden></p>
+
+              <div class="modal-actions">
+                <button type="button" class="btn btn-danger" id="pd-delete-btn" hidden>Delete Product</button>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-line" id="pd-cancel-btn">Cancel</button>
+                  <button type="submit" class="btn btn-hot">Save Product</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </dialog>
+      </div>
+    )}
+
+    {authConfig.isConfigured && !session && <script defer src="/js/admin-login.js"></script>}
+    {authConfig.isConfigured && session && <script src="../scripts/admin-app.ts"></script>}
+  </body>
+</html>

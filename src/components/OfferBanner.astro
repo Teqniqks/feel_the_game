@@ -1,0 +1,33 @@
+---
+import type { SiteConfig } from '../schemas/catalog';
+
+interface Props {
+  offer: SiteConfig['offer'];
+}
+
+const { offer } = Astro.props;
+---
+
+{offer.enabled && (
+  <section class="offer" aria-labelledby="offer-title">
+    <div>
+      <p class="offer-tag">{offer.tag}</p>
+      <h2 id="offer-title">{offer.title}</h2>
+      <ul>
+        {offer.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+    <div class="offer-side">
+      <div class="box-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 8l9-5 9 5v8l-9 5-9-5z" />
+          <path d="M3 8l9 5 9-5M12 13v8" />
+        </svg>
+        <p>{offer.boxNote}</p>
+      </div>
+      <p class="offer-note">{offer.footNote}</p>
+    </div>
+  </section>
+)}

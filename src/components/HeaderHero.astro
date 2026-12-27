@@ -1,0 +1,127 @@
+---
+import type { Product, SiteConfig } from '../schemas/catalog';
+import { buildWhatsAppUrl } from '../scripts/whatsapp';
+
+interface Props {
+  site: SiteConfig;
+  featuredProducts: Product[];
+}
+
+const { site, featuredProducts } = Astro.props;
+const generalWaUrl = buildWhatsAppUrl(
+  site.whatsappNumber,
+  `Hi ${site.brandName} ${site.brandHighlight}! I'd like to know more about your sportswear collection.`
+);
+const showcase = featuredProducts.slice(0, 3);
+---
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label={`${site.brandName} ${site.brandHighlight} home`}>
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="rgba(255,255,255,0.14)" />
+          <path d="M18 14h28l6 10-8 6-4-4v24H24V26l-4 4-8-6 6-10Z" fill="#f3faf4" />
+          <path d="M24 14l8 9 8-9" stroke="#e8481b" stroke-width="4" stroke-linejoin="round" />
+        </svg>
+        {site.brandName} <span>{site.brandHighlight}</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Categories">
+        <a href="#shop" data-nav-cat="sport-shirt">Sport Shirts</a>
+        <a href="#shop" data-nav-cat="t-shirt">T-Shirts</a>
+        <a href="#shop" data-nav-cat="shorts">Shorts</a>
+        <a href="#shop" data-nav-cat="trousers">Trousers</a>
+        <a href="#shop" data-nav-cat="bottoms">Bottoms</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          title="Toggle theme"
+        >
+          <span class="icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          class="icon-btn"
+          id="header-cart-btn"
+          type="button"
+          aria-label="Open order bag"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-badge" id="header-cart-count">0</span>
+        </button>
+
+        <a
+          class="top-wa"
+          href={generalWaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Chat on WhatsApp ${site.whatsappDisplay}`}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.01c-.24.68-1.42 1.3-1.96 1.38-.51.07-1.15.1-1.86-.12-.43-.13-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.19.01.44-.07.69.53.24.6.84 2.06.91 2.21.08.15.13.33.03.53-.1.2-.15.32-.3.49-.15.17-.32.39-.45.52-.15.15-.31.31-.13.62.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.17 1.4Z" />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">{site.hero.eyebrow}</p>
+        <h1>
+          {site.hero.headlinePrefix} <em>{site.hero.headlineHighlight}</em>
+          {site.hero.headlineSuffix ? ` ${site.hero.headlineSuffix}` : ''}
+        </h1>
+        <p class="lead">{site.hero.lead}</p>
+        <div class="cta-row">
+          <a class="btn btn-hot" href="#shop">{site.hero.primaryCta}</a>
+          <a
+            class="btn btn-ghost"
+            href={generalWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {site.hero.secondaryCta}
+          </a>
+        </div>
+        <p class="hero-wa-num">Direct WhatsApp Orders: {site.whatsappDisplay}</p>
+      </div>
+
+      <div class="hero-showcase" aria-hidden="true">
+        {showcase.map((item, idx) => (
+          <div class="showcase-card">
+            <img
+              src={item.images[0].src}
+              alt=""
+              width={item.images[0].width}
+              height={item.images[0].height}
+              loading="eager"
+              fetchpriority={idx === 1 ? 'high' : 'auto'}
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>

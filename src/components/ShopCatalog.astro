@@ -1,0 +1,204 @@
+---
+import { CATEGORY_IDS, CATEGORY_META, type Product, type SiteConfig } from '../schemas/catalog';
+import { buildQuickOrderMessage, buildWhatsAppUrl, formatMoney } from '../scripts/whatsapp';
+
+interface Props {
+  site: SiteConfig;
+  products: Product[];
+}
+
+const { site, products } = Astro.props;
+
+const collections = Array.from(new Set(products.map((p) => p.collection))).sort();
+const categoryCounts = new Map<string, number>();
+for (const id of CATEGORY_IDS) {
+  categoryCounts.set(id, products.filter((p) => p.category === id).length);
+}
+
+function defaultSizeFor(sizes: string[]): string {
+  if (sizes.includes('M')) return 'M';
+  return sizes[0] ?? 'M';
+}
+---
+
+<section id="shop" aria-labelledby="shop-title">
+  <div class="shop-head">
+    <h2 id="shop-title">Shop Sportswear</h2>
+    <span class="count" id="catalog-count" aria-live="polite">
+      Showing {products.length} of {products.length} items
+    </span>
+  </div>
+
+  <search aria-label="Filter sportswear catalog">
+    <div class="filters">
+      <div class="chips" id="category-chips" role="group" aria-label="Category filter">
+        <button class="chip" type="button" data-category="all" aria-pressed="true">
+          All <span class="chip-count">{products.length}</span>
+        </button>
+        {CATEGORY_IDS.map((catId) => (
+          <button
+            class="chip"
+            type="button"
+            data-category={catId}
+            aria-pressed="false"
+          >
+            {CATEGORY_META[catId].label}
+            <span class="chip-count">{categoryCounts.get(catId) ?? 0}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="filter-row">
+        <label for="collection-filter" class="visually-hidden">Filter by collection</label>
+        <select class="field" id="collection-filter" name="collection">
+          <option value="all">All Collections</option>
+          {collections.map((col) => (
+            <option value={col}>{col}</option>
+          ))}
+        </select>
+
+        <label for="sort-select" class="visually-hidden">Sort products</label>
+        <select class="field" id="sort-select" name="sort">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+
+        <label for="search-input" class="visually-hidden">Search sportswear</label>
+        <input
+          class="field grow"
+          id="search-input"
+          name="q"
+          type="search"
+          placeholder="Search shirts, tees, shorts, trousers, bottoms…"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+        />
+      </div>
+    </div>
+  </search>
+
+  <div class="grid" id="catalog-grid">
+    {products.map((product, index) => {
+      const primaryImg = product.images[0];
+      const defaultSize = defaultSizeFor(product.sizes);
+      const quickWaUrl = buildWhatsAppUrl(
+        site.whatsappNumber,
+        buildQuickOrderMessage(site, product, defaultSize)
+      );
+      const searchBlob = [
+        product.name,
+        product.id,
+        CATEGORY_META[product.category].label,
+        product.collection,
+        product.subtitle,
+        product.fabric,
+        product.fit,
+        product.colors.join(' '),
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return (
+        <article
+          class="card"
+          data-product-id={product.id}
+          data-category={product.category}
+          data-collection={product.collection}
+          data-price={String(product.price)}
+          data-name={product.name.toLowerCase()}
+          data-featured={product.featured ? '1' : '0'}
+          data-original-index={String(index)}
+          data-search={searchBlob}
+        >
+          <button
+            type="button"
+            class="media-btn"
+            data-quick-view={product.id}
+            aria-label={`View details for ${product.name}`}
+          >
+            <img
+              src={primaryImg.src}
+              alt={primaryImg.alt}
+              width={primaryImg.width}
+              height={primaryImg.height}
+              loading={index < 4 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="tag">{CATEGORY_META[product.category].shortLabel}</span>
+            {product.badge && <span class="badge-hot">{product.badge}</span>}
+            {!product.inStock && (
+              <span class="sold-out-overlay">Sold Out</span>
+            )}
+          </button>
+
+          <div class="card-body">
+            <div>
+              <button
+                type="button"
+                class="card-title-btn"
+                data-quick-view={product.id}
+              >
+                <h3>{product.name}</h3>
+              </button>
+              <p class="card-meta">{product.collection} · {product.fit}</p>
+              <p class="card-meta">{product.subtitle}</p>
+            </div>
+
+            <div class="card-price">
+              <span class="price">{formatMoney(product.price, site.currencySymbol)}</span>
+              {product.compareAtPrice && (
+                <del class="old">{formatMoney(product.compareAtPrice, site.currencySymbol)}</del>
+              )}
+            </div>
+
+            <div class="sizes" role="group" aria-label={`Select size for ${product.name}`}>
+              {product.sizes.map((size) => (
+                <button
+                  type="button"
+                  class="size"
+                  data-size-btn={size}
+                  aria-pressed={size === defaultSize ? 'true' : 'false'}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn btn-line"
+                data-add-cart={product.id}
+                disabled={!product.inStock}
+              >
+                {product.inStock ? 'Add to Order' : 'Out of Stock'}
+              </button>
+              <a
+                class="btn btn-wa"
+                data-quick-wa={product.id}
+                href={quickWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={!product.inStock ? 'true' : undefined}
+                tabindex={!product.inStock ? -1 : undefined}
+              >
+                Order on WA
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+
+    <div class="empty" id="catalog-empty" hidden>
+      <p>No sportswear matched your current filters.</p>
+      <button type="button" class="btn btn-pitch" id="reset-filters-btn">
+        Reset Filters
+      </button>
+    </div>
+  </div>
+</section>

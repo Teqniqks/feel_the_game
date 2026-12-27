@@ -1,0 +1,104 @@
+---
+import type { SiteConfig } from '../schemas/catalog';
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+---
+
+<dialog
+  id="quick-view"
+  class="modal-dialog"
+  closedby="any"
+  aria-labelledby="qv-title"
+>
+  <div class="modal-inner">
+    <div class="dialog-head">
+      <h1 id="qv-title">Product Details</h1>
+      <button
+        type="button"
+        class="x-btn"
+        id="qv-close"
+        aria-label="Close product details"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="qv-grid">
+      <div>
+        <img
+          id="qv-main-img"
+          class="qv-main-img"
+          src=""
+          alt=""
+          width="900"
+          height="1200"
+        />
+        <div class="qv-thumbs" id="qv-thumbs"></div>
+      </div>
+
+      <div>
+        <p class="qv-eyebrow" id="qv-eyebrow"></p>
+        <div class="card-price">
+          <span class="price" id="qv-price"></span>
+          <del class="old" id="qv-compare" hidden></del>
+        </div>
+        <p class="qv-desc" id="qv-desc"></p>
+
+        <div class="qv-specs">
+          <div><strong>Fabric</strong><span id="qv-fabric"></span></div>
+          <div><strong>Fit</strong><span id="qv-fit"></span></div>
+          <div><strong>Colors</strong><span id="qv-colors"></span></div>
+          <div><strong>Status</strong><span id="qv-status"></span></div>
+        </div>
+
+        <div>
+          <span class="qv-label">Choose size</span>
+          <div class="sizes" id="qv-sizes" role="group" aria-label="Choose product size"></div>
+        </div>
+
+        <div class="qv-actions">
+          <button type="button" class="btn btn-pitch" id="qv-add" autofocus>
+            Add to Order
+          </button>
+          <a
+            class="btn btn-wa"
+            id="qv-wa"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Order on WhatsApp
+          </a>
+        </div>
+
+        <details class="size-guide">
+          <summary>View Size Guide</summary>
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Chest</th>
+                <th scope="col">Waist</th>
+                <th scope="col">Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              {site.sizeGuide.map((row) => (
+                <tr>
+                  <td><b>{row.size}</b></td>
+                  <td>{row.chest}</td>
+                  <td>{row.waist}</td>
+                  <td>{row.length}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+  </div>
+</dialog>

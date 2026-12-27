@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-27",
+  "products": [
+    {
+      "id": "apex-pitch-match-jersey",
+      "name": "Apex Pitch Match Jersey",
+      "category": "sport-shirt",
+      "collection": "Match Day",
+      "subtitle": "Breathable pitch-green jersey with obsidian raglan sleeves",
+      "description": "Engineered for high-tempo 90-minute matches. Features diagonal tonal weave, moisture-wicking micro-mesh back panel, and contrast hot-orange collar and cuff trim for standout field presence.",
+      "fabric": "100% Dry-Fit Micro-Mesh Polyester, 155 GSM",
+      "fit": "Athletic Fit",
+      "price": 4200,
+      "compareAtPrice": 4900,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Pitch Green / Obsidian"],
+      "badge": "Best Seller",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/apex-pitch-match-jersey/main.webp",
+          "alt": "Apex Pitch emerald green and obsidian football match jersey with orange trim",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "striker-crimson-kit-shirt",
+      "name": "Striker Crimson Kit Shirt",
+      "category": "sport-shirt",
+      "collection": "Match Day",
+      "subtitle": "Crimson match shirt with navy chest panel & mesh vents",
+      "description": "Sharp V-neck football kit built with side airflow gussets and anti-cling sweat-wicking yarn so you stay light and focused through extra time.",
+      "fabric": "100% Interlock Performance Polyester, 160 GSM",
+      "fit": "Athletic Fit",
+      "price": 4400,
+      "compareAtPrice": 5100,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Crimson / Dark Navy"],
+      "badge": "Limited",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/striker-crimson-kit-shirt/main.webp",
+          "alt": "Striker crimson red and navy football kit shirt with white V-neck piping",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "cobalt-tempo-match-shirt",
+      "name": "Cobalt Tempo Match Shirt",
+      "category": "sport-shirt",
+      "collection": "Match Day",
+      "subtitle": "Bold royal-cobalt & white striped football shirt",
+      "description": "Classic vertical-stripe stadium styling paired with lightweight quick-dry match fabric, durable twin-needle seams, and soft crew collar comfort.",
+      "fabric": "100% Sublimated Breathable Polyester, 150 GSM",
+      "fit": "Regular Fit",
+      "price": 3950,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Cobalt Blue / White"],
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/cobalt-tempo-match-shirt/main.webp",
+          "alt": "Cobalt blue and white vertical striped football match sport shirt",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "pulse-dryfit-training-tee",
+      "name": "Pulse Dry-Fit Training Tee",
+      "category": "t-shirt",
+      "collection": "Pro Training",
+      "subtitle": "Charcoal heather gym tee with orange shoulder piping",
+      "description": "Built for heavy gym splits, HIIT, and warm-up drills. Soft heathered feel with rapid sweat evaporation and articulated shoulder seams for full overhead mobility.",
+      "fabric": "92% Polyester / 8% Elastane Stretch Knit",
+      "fit": "Athletic Fit",
+      "price": 2850,
+      "compareAtPrice": 3300,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Charcoal / Hot Orange"],
+      "badge": "New Drop",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/pulse-dryfit-training-tee/main.webp",
+          "alt": "Pulse charcoal heather dry-fit gym training T-shirt with orange piping",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "aero-mesh-running-tee",
+      "name": "Aero Mesh Running Tee",
+      "category": "t-shirt",
+      "collection": "Endurance",
+      "subtitle": "Ultra-light perforated running tee in white & green",
+      "description": "Featherweight micro-perforated fabric designed for Sri Lankan heat. Deep forest-green raglan panels reduce chafing across long road runs and outdoor conditioning.",
+      "fabric": "100% Perforated Cooling Mesh, 130 GSM",
+      "fit": "Regular Fit",
+      "price": 2650,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Arctic White / Forest Green"],
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/aero-mesh-running-tee/main.webp",
+          "alt": "Aero arctic white and forest green micro-mesh running performance T-shirt",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "stealth-pro-active-tee",
+      "name": "Stealth Pro Active Tee",
+      "category": "t-shirt",
+      "collection": "Street Athletics",
+      "subtitle": "Matte obsidian contoured dry-fit sport T-shirt",
+      "description": "Minimal all-black athletic tee tailored with dark-charcoal contoured panel stitching for a clean sculpted silhouette from pitch warmups to daily street wear.",
+      "fabric": "88% Recycled Polyester / 12% Spandex",
+      "fit": "Athletic Fit",
+      "price": 2950,
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Matte Obsidian"],
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/stealth-pro-active-tee/main.webp",
+          "alt": "Stealth matte obsidian black contoured athletic sport T-shirt",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "sprint-pro-match-shorts",
+      "name": "Sprint Pro Match Shorts",
+      "category": "shorts",
+      "collection": "Match Day",
+      "subtitle": "Quick-dry black football shorts with pitch-green stripe",
+      "description": "Lightweight woven match shorts built for explosive sprints and full-range kicks. Finished with an elastic drawstring waist and concealed zip side pocket.",
+      "fabric": "100% 4-Way Stretch Woven Polyester",
+      "fit": "Athletic Fit",
+      "price": 2400,
+      "compareAtPrice": 2800,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Black / Pitch Green"],
+      "badge": "Sale",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/sprint-pro-match-shorts/main.webp",
+          "alt": "Sprint Pro matte black football match shorts with pitch-green side stripe",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "velocity-2in1-gym-shorts",
+      "name": "Velocity 2-in-1 Gym Shorts",
+      "category": "shorts",
+      "collection": "Pro Training",
+      "subtitle": "Slate outer shell with built-in compression liner",
+      "description": "Dual-layer training shorts combining a breathable slate-grey woven shell, supportive black inner liner, side hem vents, and sharp hot-orange accent trim.",
+      "fabric": "Shell: 100% Ripstop Poly · Liner: 85% Poly / 15% Spandex",
+      "fit": "Athletic Fit",
+      "price": 3100,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Slate Grey / Hot Orange"],
+      "badge": "Popular",
+      "featured": true,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/velocity-2in1-gym-shorts/main.webp",
+          "alt": "Velocity slate grey 2-in-1 gym training shorts with black liner and orange trim",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "trackline-tapered-trousers",
+      "name": "Trackline Tapered Trousers",
+      "category": "trousers",
+      "collection": "Street Athletics",
+      "subtitle": "Charcoal stretch track pants with ankle zips",
+      "description": "Slim tapered athletic trousers cut for travel, warmups, and evening training. Features zippered side pockets, subtle forest-green side stripe, and easy-on ankle zippers.",
+      "fabric": "90% Polyester / 10% Elastane Technical Twill",
+      "fit": "Athletic Fit",
+      "price": 4600,
+      "compareAtPrice": 5200,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Charcoal / Forest Green"],
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/trackline-tapered-trousers/main.webp",
+          "alt": "Trackline charcoal tapered athletic track trousers with green side stripe",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "warmups-tech-joggers",
+      "name": "Warmups Tech Joggers",
+      "category": "trousers",
+      "collection": "Street Athletics",
+      "subtitle": "Midnight-navy tech joggers with ribbed ankle cuffs",
+      "description": "Soft structured tech-fleece joggers featuring articulated knee seams for natural movement, a secure zippered thigh pocket, and tapered ribbed cuffs.",
+      "fabric": "68% Cotton / 32% Performance Polyester Spacer Knit",
+      "fit": "Regular Fit",
+      "price": 4900,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Midnight Navy"],
+      "badge": "New Drop",
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/warmups-tech-joggers/main.webp",
+          "alt": "Warmups midnight navy tech-fleece athletic sport joggers",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "core-compression-tights",
+      "name": "Core Compression Tights",
+      "category": "bottoms",
+      "collection": "Endurance",
+      "subtitle": "Full-length matte black base-layer compression bottoms",
+      "description": "Second-skin 4-way stretch compression bottoms built to support muscles, reduce fatigue, and wick sweat quickly during football, running, and strength sessions.",
+      "fabric": "82% Nylon / 18% Elastane Compression Knit",
+      "fit": "Compression Fit",
+      "price": 3200,
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["Obsidian Black"],
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/core-compression-tights/main.webp",
+          "alt": "Core matte black full-length athletic compression bottoms",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    },
+    {
+      "id": "endurance-half-tights",
+      "name": "Endurance Half Tights",
+      "category": "bottoms",
+      "collection": "Endurance",
+      "subtitle": "Mid-thigh compression bottoms with orange flatlock seams",
+      "description": "Anti-chafe mid-thigh performance bottoms engineered for match-day layering or solo sprint workouts, finished with contoured flatlock stitching and supportive waistband.",
+      "fabric": "80% Polyester / 20% Spandex High-Recovery Knit",
+      "fit": "Compression Fit",
+      "price": 2550,
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Charcoal Black / Hot Orange"],
+      "featured": false,
+      "inStock": true,
+      "images": [
+        {
+          "src": "/images/products/endurance-half-tights/main.webp",
+          "alt": "Endurance charcoal black athletic half-tight compression bottoms with orange seams",
+          "width": 864,
+          "height": 1152
+        }
+      ]
+    }
+  ]
+}

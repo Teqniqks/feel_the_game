@@ -1,0 +1,40 @@
+---
+import type { SiteConfig } from '../schemas/catalog';
+import { buildWhatsAppUrl } from '../scripts/whatsapp';
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+const footerWaUrl = buildWhatsAppUrl(
+  site.whatsappNumber,
+  `Hi ${site.brandName} ${site.brandHighlight}! I want to place a sportswear order.`
+);
+---
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <b>{site.brandName} {site.brandHighlight}</b>
+      <p>{site.tagline} · WhatsApp Orders: {site.whatsappDisplay}</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer category links">
+      <a href="#shop" data-nav-cat="sport-shirt">Sport Shirts</a>
+      <a href="#shop" data-nav-cat="t-shirt">T-Shirts</a>
+      <a href="#shop" data-nav-cat="shorts">Shorts</a>
+      <a href="#shop" data-nav-cat="trousers">Trousers</a>
+      <a href="#shop" data-nav-cat="bottoms">Bottoms</a>
+    </nav>
+
+    <a
+      class="btn btn-wa"
+      href={footerWaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Order on WhatsApp
+    </a>
+  </div>
+</footer>

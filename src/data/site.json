@@ -1,0 +1,52 @@
+{
+  "brandName": "Feel the",
+  "brandHighlight": "Game",
+  "tagline": "Performance Sportswear · Sri Lanka",
+  "description": "Shop match sport shirts, dry-fit training T-shirts, shorts, track trousers, and compression bottoms. Pick your size and send your order directly on WhatsApp.",
+  "whatsappNumber": "94776691965",
+  "whatsappDisplay": "+94 77 669 1965",
+  "currencySymbol": "Rs",
+  "hero": {
+    "eyebrow": "Sports Mode · Shirts, Tees, Shorts, Trousers & Bottoms",
+    "headlinePrefix": "Wear the",
+    "headlineHighlight": "game",
+    "headlineSuffix": "you play.",
+    "lead": "Match-grade sport shirts, breathable training T-shirts, quick-dry shorts, tapered trousers, and compression bottoms. Pick your size and order on WhatsApp in seconds.",
+    "primaryCta": "Shop Sportswear",
+    "secondaryCta": "Chat on WhatsApp"
+  },
+  "perks": [
+    {
+      "title": "Order in 3 taps",
+      "subtitle": "Select gear, pick your size, and send straight to WhatsApp."
+    },
+    {
+      "title": "Full kit categories",
+      "subtitle": "Sport shirts, T-shirts, shorts, trousers & compression bottoms."
+    },
+    {
+      "title": "Sizes S to XXL",
+      "subtitle": "Island-wide delivery confirmed directly in chat."
+    }
+  ],
+  "offer": {
+    "enabled": true,
+    "tag": "Match-Day Pack Offer",
+    "title": "What you get with every kit order",
+    "items": [
+      "Premium athletic-grade fabric with breathable mesh zones",
+      "Free reusable Feel the Game match zip bag",
+      "Size swap support confirmed over WhatsApp before dispatch"
+    ],
+    "boxNote": "Ready to ship · Limited batch stock available.",
+    "footNote": "Bundle any top + bottom and ask in chat for team or combo pricing.",
+    "whatsappPackageLine": "Includes Match-Day Pack (reusable zip bag + WhatsApp size confirmation)"
+  },
+  "sizeGuide": [
+    { "size": "S", "chest": "36–38 in", "waist": "28–30 in", "length": "26.5 in" },
+    { "size": "M", "chest": "38–40 in", "waist": "30–32 in", "length": "27.5 in" },
+    { "size": "L", "chest": "40–42 in", "waist": "32–34 in", "length": "28.5 in" },
+    { "size": "XL", "chest": "42–44 in", "waist": "34–36 in", "length": "29.5 in" },
+    { "size": "XXL", "chest": "44–46 in", "waist": "36–39 in", "length": "30.5 in" }
+  ]
+}

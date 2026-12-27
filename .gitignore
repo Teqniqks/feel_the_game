@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.admin-backups/
+.DS_Store
+.env
+.env.*
+tmp/
+*.tmp
