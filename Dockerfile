@@ -14,8 +14,9 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
-ENV PORT=4321
+ENV PORT=8080
 ENV FTG_DATA_DIR=/data
+ENV FTG_SECURE_COOKIES=true
 
 # Create persistent data directory owned by non-root bun user
 RUN mkdir -p /data && chown -R bun:bun /data
@@ -27,7 +28,7 @@ COPY --from=builder --chown=bun:bun /app/src/data ./src/data
 COPY --from=builder --chown=bun:bun /app/public ./public
 
 USER bun
-EXPOSE 4321
+EXPOSE 8080
 
 # Mount a persistent volume at /data so /admin edits & uploaded photos survive redeploys
 VOLUME ["/data"]
