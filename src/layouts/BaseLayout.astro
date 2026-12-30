@@ -1,9 +1,11 @@
 ---
-import '@fontsource/anton/400.css';
-import '@fontsource/barlow/400.css';
-import '@fontsource/barlow/500.css';
-import '@fontsource/barlow/600.css';
-import '@fontsource/barlow/700.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/outfit/800.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
 import '../styles/global.css';
 
 interface Props {
@@ -20,12 +22,13 @@ const nonce = Astro.locals.cspNonce;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <script is:inline nonce={nonce}>
       try {
         var s = localStorage.getItem('ftg-color-scheme');
-        if (s === 'light' || s === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = s;
+        if (s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = 'dark';
+          document.documentElement.dataset.theme = 'dark';
         }
       } catch (e) {}
     </script>

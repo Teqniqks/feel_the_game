@@ -1,9 +1,11 @@
 ---
-import '@fontsource/anton/400.css';
-import '@fontsource/barlow/400.css';
-import '@fontsource/barlow/500.css';
-import '@fontsource/barlow/600.css';
-import '@fontsource/barlow/700.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/outfit/800.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
 import '../styles/admin.css';
 import { getSessionFromRequest, loadAuthConfig } from '../lib/auth';
 
@@ -63,16 +65,17 @@ const JSON_TEMPLATE = `{
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <script is:inline nonce={nonce}>
       try {
         var s = localStorage.getItem('ftg-color-scheme');
-        if (s === 'light' || s === 'dark') {
-          document.querySelector('meta[name="color-scheme"]').content = s;
+        if (s === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = 'dark';
+          document.documentElement.dataset.theme = 'dark';
         }
       } catch (e) {}
     </script>
-    <title>Admin — Feel the Game</title>
+    <title>Admin | Feel the Game</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -317,7 +320,7 @@ const JSON_TEMPLATE = `{
                 <div class="step-num">5</div>
                 <div class="step-body">
                   <h3>Verify Live Store &amp; Clean Up</h3>
-                  <p>Changes saved in this panel appear <strong>immediately</strong> on the live storefront — click <strong>View Store ↗</strong> in the top bar to preview your updates and test the WhatsApp order message.</p>
+                  <p>Changes saved in this panel appear <strong>immediately</strong> on the live storefront. Click <strong>View Store ↗</strong> in the top bar to preview your updates and test the WhatsApp order message.</p>
                   <ul>
                     <li>Open <strong>Photo Library</strong> and click <strong>Clean Orphan Photos</strong> occasionally to remove deleted product images.</li>
                     <li>Use <strong>Store Settings</strong> to update your WhatsApp number, currency label, hero copy, or offer banner anytime.</li>

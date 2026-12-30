@@ -43,10 +43,10 @@
     "whatsappPackageLine": "Includes Match-Day Pack (reusable zip bag + WhatsApp size confirmation)"
   },
   "sizeGuide": [
-    { "size": "S", "chest": "36–38 in", "waist": "28–30 in", "length": "26.5 in" },
-    { "size": "M", "chest": "38–40 in", "waist": "30–32 in", "length": "27.5 in" },
-    { "size": "L", "chest": "40–42 in", "waist": "32–34 in", "length": "28.5 in" },
-    { "size": "XL", "chest": "42–44 in", "waist": "34–36 in", "length": "29.5 in" },
-    { "size": "XXL", "chest": "44–46 in", "waist": "36–39 in", "length": "30.5 in" }
+    { "size": "S", "chest": "36-38 in", "waist": "28-30 in", "length": "26.5 in" },
+    { "size": "M", "chest": "38-40 in", "waist": "30-32 in", "length": "27.5 in" },
+    { "size": "L", "chest": "40-42 in", "waist": "32-34 in", "length": "28.5 in" },
+    { "size": "XL", "chest": "42-44 in", "waist": "34-36 in", "length": "29.5 in" },
+    { "size": "XXL", "chest": "44-46 in", "waist": "36-39 in", "length": "30.5 in" }
   ]
 }

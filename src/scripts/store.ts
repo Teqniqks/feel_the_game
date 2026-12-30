@@ -45,39 +45,38 @@ function initThemeToggle(): void {
   const btn = document.getElementById('theme-toggle');
   if (!meta || !btn) return;
 
-  const systemScheme = (): 'light' | 'dark' =>
-    window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-
-  const currentRenderedScheme = (): 'light' | 'dark' => {
-    const content = meta.content;
-    if (content === 'light' || content === 'dark') return content;
-    return systemScheme();
+  const applyTheme = (theme: 'light' | 'dark'): void => {
+    meta.content = theme;
+    if (theme === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      btn.setAttribute('aria-label', 'Switch to light theme');
+      btn.setAttribute('title', 'Switch to light theme');
+    } else {
+      delete document.documentElement.dataset.theme;
+      btn.setAttribute('aria-label', 'Switch to dark theme');
+      btn.setAttribute('title', 'Switch to dark theme');
+    }
   };
 
-  btn.addEventListener('click', () => {
-    const target: 'light' | 'dark' =
-      currentRenderedScheme() === 'dark' ? 'light' : 'dark';
-    const sys = systemScheme();
+  const initial: 'light' | 'dark' =
+    meta.content === 'dark' || document.documentElement.dataset.theme === 'dark'
+      ? 'dark'
+      : 'light';
+  applyTheme(initial);
 
+  btn.addEventListener('click', () => {
+    const next: 'light' | 'dark' = meta.content === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
     try {
-      if (target === sys) {
-        localStorage.removeItem(THEME_STORAGE_KEY);
-        meta.content = 'light dark';
-      } else {
-        localStorage.setItem(THEME_STORAGE_KEY, target);
-        meta.content = target;
-      }
+      localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
-      meta.content = target;
+      // Storage unavailable
     }
   });
 
   window.addEventListener('storage', (event) => {
     if (event.key !== THEME_STORAGE_KEY) return;
-    meta.content =
-      event.newValue === 'light' || event.newValue === 'dark'
-        ? event.newValue
-        : 'light dark';
+    applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
   });
 }
 
@@ -271,6 +270,7 @@ function initStorefront(): void {
 
     if (orderBar && barCount && barTotal) {
       orderBar.hidden = totalCount === 0;
+      document.body.classList.toggle('has-order-bar', totalCount > 0);
       barCount.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'} in order`;
       barTotal.textContent = formatMoney(totalPrice, site.currencySymbol);
     }

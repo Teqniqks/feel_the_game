@@ -49,34 +49,62 @@ function defaultSizeFor(sizes: string[]): string {
       </div>
 
       <div class="filter-row">
-        <label for="collection-filter" class="visually-hidden">Filter by collection</label>
-        <select class="field" id="collection-filter" name="collection">
-          <option value="all">All Collections</option>
-          {collections.map((col) => (
-            <option value={col}>{col}</option>
-          ))}
-        </select>
+        <div class="select-wrap">
+          <svg class="select-leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+            <path d="m3 12 9 5 9-5" />
+            <path d="m3 17 9 5 9-5" />
+          </svg>
+          <label for="collection-filter" class="visually-hidden">Filter by collection</label>
+          <select class="select-field" id="collection-filter" name="collection">
+            <option value="all">All Collections</option>
+            {collections.map((col) => (
+              <option value={col}>{col}</option>
+            ))}
+          </select>
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
 
-        <label for="sort-select" class="visually-hidden">Sort products</label>
-        <select class="field" id="sort-select" name="sort">
-          <option value="featured">Sort: Featured</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="name-asc">Name: A to Z</option>
-        </select>
+        <div class="select-wrap">
+          <svg class="select-leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h14" />
+            <path d="M3 12h10" />
+            <path d="M3 18h6" />
+            <path d="m16 15 3 3 3-3" />
+            <path d="M19 10v8" />
+          </svg>
+          <label for="sort-select" class="visually-hidden">Sort products</label>
+          <select class="select-field" id="sort-select" name="sort">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </div>
 
-        <label for="search-input" class="visually-hidden">Search sportswear</label>
-        <input
-          class="field grow"
-          id="search-input"
-          name="q"
-          type="search"
-          placeholder="Search shirts, tees, shorts, trousers, bottoms…"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="none"
-          spellcheck="false"
-        />
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <label for="search-input" class="visually-hidden">Search sportswear</label>
+          <input
+            class="search-field"
+            id="search-input"
+            name="q"
+            type="search"
+            placeholder="Search shirts, tees, shorts, trousers, bottoms..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          />
+        </div>
       </div>
     </div>
   </search>
