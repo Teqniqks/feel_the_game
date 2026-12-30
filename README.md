@@ -1,4 +1,4 @@
-# Feel the Game — Sportswear E-Commerce Store
+# Feel the Game: Sportswear E-Commerce Store
 
 Sports-mode e-commerce site built with **Bun** and **Astro SSR**, featuring WhatsApp ordering (`+94 77 669 1965`), a **hidden, strongly authenticated `/admin` panel** (not linked from the storefront) with a **built-in 5-step How-To Guide**, and hardened web security headers.
 
@@ -31,7 +31,7 @@ There are **zero links** to `/admin` on the main storefront, and `robots.txt` + 
    - `ADMIN_USERNAME` (default: `admin`)
    - `ADMIN_PASSWORD_HASH` (**scrypt** salted hash, min 12-character password)
    - `ADMIN_SESSION_SECRET` (32-byte random HMAC signing key)
-   - `ADMIN_TOTP_SECRET` (optional **2FA Authenticator App** — Google Authenticator, Authy, 1Password)
+   - `ADMIN_TOTP_SECRET` (optional **2FA Authenticator App**: Google Authenticator, Authy, 1Password)
    - Saved to `.env` with `chmod 600` (gitignored).
 2. Restart the server and open **`http://localhost:4321/admin`** (or `https://yourdomain.com/admin` in production).
 3. Inside `/admin`, open the **How-To Guide** tab for the built-in 5-step tutorial covering:
@@ -50,7 +50,7 @@ All changes saved in `/admin` take effect **immediately** on the live storefront
 - **Hardened Sessions & Logout**: HMAC-SHA256 signed `HttpOnly; SameSite=Lax` cookies (using the `__Host-` prefix + `Secure` automatically on HTTPS), 8-hour TTL, per-session CSRF token (`X-Admin-CSRF`), server-side revocation, and `Clear-Site-Data` on sign-out.
 - **Per-Request Nonce CSP**: `src/middleware.ts` generates a fresh cryptographic nonce on every HTML response (`script-src 'self' 'nonce-...'`, `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, `upgrade-insecure-requests` on HTTPS), plus `HSTS`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, and `CORP`.
 - **Cross-Site Isolation**: `/api/admin/*` enforces `Sec-Fetch-Site` and `Origin` checks before authentication checks.
-- **Safe Photo Pipeline**: Magic-byte validation (JPEG/PNG/WebP/AVIF only — blocks SVGs/HTML/scripts), 10 MB cap, automatic EXIF/GPS metadata stripping, resize to `.webp`, and strict path-traversal containment.
+- **Safe Photo Pipeline**: Magic-byte validation (JPEG/PNG/WebP/AVIF only; blocks SVGs/HTML/scripts), 10 MB cap, automatic EXIF/GPS metadata stripping, resize to `.webp`, and strict path-traversal containment.
 - **Safe DOM & Input Validation**: Zero `innerHTML` with dynamic data, Zod validation on every JSON save, and timestamped backups in `.admin-backups/`.
 
 ## Deploying (Docker / Railway / Render / Fly.io / VPS)

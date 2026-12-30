@@ -142,7 +142,7 @@ export const SiteConfigSchema = z.object({
   description: z.string().trim().min(10).max(240),
   whatsappNumber: z
     .string()
-    .regex(/^\d{8,15}$/, 'WhatsApp number must be 8–15 digits only (country code + number)'),
+    .regex(/^\d{8,15}$/, 'WhatsApp number must be 8-15 digits only (country code + number)'),
   whatsappDisplay: z.string().trim().min(6).max(32),
   currencySymbol: z.string().trim().min(1).max(8),
   hero: z.object({

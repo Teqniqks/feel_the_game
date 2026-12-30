@@ -63,7 +63,7 @@ async function main() {
     const rl = readline.createInterface({ input, output });
     try {
       console.log('');
-      console.log('Feel the Game — Admin Security Setup');
+      console.log('Feel the Game: Admin Security Setup');
       console.log('------------------------------------');
       const u = await rl.question('Admin username [admin]: ');
       username = u.trim() || 'admin';

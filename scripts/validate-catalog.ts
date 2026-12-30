@@ -79,5 +79,5 @@ if (orphans.length > 0) {
 }
 
 console.log(
-  `[catalog:validate] OK — ${catalog.products.length} products valid, WhatsApp +${siteParsed.data.whatsappNumber}, all WebP images verified.`
+  `[catalog:validate] OK: ${catalog.products.length} products valid, WhatsApp +${siteParsed.data.whatsappNumber}, all WebP images verified.`
 );

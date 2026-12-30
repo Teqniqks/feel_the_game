@@ -744,7 +744,7 @@ function initAdminApp(): void {
     try {
       await saveCatalog(
         { ...state.catalog, products: nextProducts },
-        `Saved "${product.name}" — now live on the store!`
+        `Saved "${product.name}". Now live on the store!`
       );
       $<HTMLDialogElement>('product-dialog')?.close();
     } catch (err) {
@@ -839,7 +839,7 @@ function initAdminApp(): void {
     const ta = $<HTMLTextAreaElement>('json-textarea');
     if (ta) ta.value = await file.text();
     input.value = '';
-    showAlert('Loaded JSON file — click "Validate & Save JSON" to apply.', 'ok');
+    showAlert('Loaded JSON file. Click "Validate & Save JSON" to apply.', 'ok');
   });
 
   // Photo Library
@@ -914,7 +914,7 @@ function initAdminApp(): void {
         body: JSON.stringify(nextSite),
       });
       state.site = res.site;
-      showAlert('Store settings saved — live on storefront!', 'ok');
+      showAlert('Store settings saved. Live on storefront!', 'ok');
     } catch (err) {
       showAlert(err instanceof Error ? err.message : 'Save failed', 'err');
     }

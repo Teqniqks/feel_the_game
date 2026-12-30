@@ -16,7 +16,7 @@ const showcaseProducts = featuredProducts.length >= 3 ? featuredProducts : produ
 
 // Prevent </script> breakout when embedding JSON inside a <script type="application/json"> tag
 const bootstrapJson = JSON.stringify({ site, products }).replace(/</g, '\\u003c');
-const pageTitle = `${site.brandName} ${site.brandHighlight} — ${site.tagline}`;
+const pageTitle = `${site.brandName} ${site.brandHighlight} | ${site.tagline}`;
 ---
 
 <BaseLayout title={pageTitle} description={site.description}>

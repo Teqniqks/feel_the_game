@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: #eef3ee;
   --card: #ffffff;
   --panel: #e3ece4;
@@ -15,27 +15,11 @@
   --danger-bg: #fef3f2;
   --ok: #0f7f41;
   --radius: 14px;
-  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --font: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-    --bg: #0b140f;
-    --card: #13221a;
-    --panel: #0f1c15;
-    --fg: #ebf4ed;
-    --muted: #9eb5a6;
-    --line: #264030;
-    --pitch: #0e5833;
-    --pitch-dark: #072d1b;
-    --hot: #ff6a3d;
-    --hot-fg: #1b0903;
-    --danger: #f97066;
-    --danger-bg: #2e1210;
-  }
-}
-
+:root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
   --bg: #0b140f;
@@ -117,11 +101,10 @@ body {
 .auth-card h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 2.15rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .auth-card h1 span {
@@ -197,10 +180,9 @@ body {
 .topbar h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.7rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: -0.015em;
 }
 
 .topbar h1 span {
@@ -405,6 +387,40 @@ body {
   width: 100%;
 }
 
+select.field {
+  cursor: pointer;
+  font-weight: 600;
+  padding-inline-end: 2.25rem;
+}
+
+@supports (appearance: base-select) {
+  select.field,
+  select.field::picker(select) {
+    appearance: base-select;
+  }
+
+  select.field::picker(select) {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.35rem;
+    margin-block-start: 0.35rem;
+    box-shadow: 0 12px 32px rgba(10, 24, 15, 0.16);
+  }
+
+  select.field option {
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  select.field option:hover,
+  select.field option:focus-visible {
+    background: var(--panel);
+  }
+}
+
 /* Products Grid */
 .product-grid {
   display: grid;
@@ -508,7 +524,8 @@ body {
   background: var(--pitch);
   color: var(--pitch-fg);
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-weight: 800;
+  font-size: 1.35rem;
   display: grid;
   place-items: center;
 }
